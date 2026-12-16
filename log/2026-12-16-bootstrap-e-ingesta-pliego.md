@@ -135,9 +135,32 @@
     holgura-y-camino-critico, actas-de-obra
   - también: index, wiki/log y README
 
+## 7. Petición: "Adelante" — ingesta 21–23, Actas 4–6
+
+- Comprobación de estructura: el mismo formato de relleno. Las decisiones están en "La planificación"
+  (p. 9 en el Acta 4, p. 4 en las Actas 5 y 6), y coinciden con el cierre "se modifica según el punto
+  N". Se comprobó por script que no hay frases de decisión en los demás puntos.
+- Cambios, recalculando sobre Rev1:
+  - C5 (Acta 4): T08 ← solo T06. Fin **44**; la entreplanta pasa a ser crítica.
+  - C6 (Acta 5): **anula C2**, T06 sin restricción. Fin 41.
+  - C7 (Acta 5): T04 = 5 días. Fin **39**; cimentación y acero terminan los dos el día 16 y las dos
+    ramas son críticas.
+  - C8 (Acta 6): T14 ← T08, T13. Fin **44**; crítico T01 → {cimentación ‖ acero} → T06 → T08 →
+    T12 → T13 → T14 → T16.
+- Contradicción anotada: Rev1 mantiene la restricción de grúa que anula el Acta 5. No hay Rev2, así
+  que el plan vigente (Rev1 + Actas 4–6) lo calcula el wiki.
+- Ficheros:
+  - raw: `raw/seguimiento/acta-{4,5,6}-reunion-semanal-nave-2.md`
+  - plan-de-obra reescrito: vigente fin 44, evolución completa, Rev0 como referencia
+  - cambios-al-plan-de-obra: C5–C8 y lecturas
+  - holgura-y-camino-critico: estados intermedios y vigente
+  - actas-de-obra: índice 1–6
+  - también: index, wiki/log y README (estado del plan)
+- **Corpus completo ingerido (9/9).**
+
 ## Pendiente
-- Ingerir las Actas 4–6 (21–23) sobre Rev1.
+- Lint del wiki.
 - Colorear el grafo cuando haya artículos de los tres topics.
 - El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor; el
   README ya dice `pypdf`.
-- Commit pendiente de la ingesta de Rev1.
+- Commit `f2a98e3` (Rev1) hecho; commit de las Actas 4–6 hecho al cierre de esta petición.

@@ -2,8 +2,8 @@
 title: Actas de obra
 topic: seguimiento
 tags: [seguimiento]
-sources: [Acta 1 nave 2, s.f.; Acta 2 nave 2, s.f.; Acta 3 nave 2, s.f.]
-raw: [../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md]
+sources: [Actas 1–6 nave 2, s.f.]
+raw: [../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-4-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-5-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-6-reunion-semanal-nave-2.md]
 updated: 2026-12-16
 ---
 
@@ -19,6 +19,8 @@ Actas de las reuniones semanales de la nave 2. Cada una tiene unos 10 puntos de 
 - **Cierre:** *"Plan de obra: se modifica según el punto N"* señala qué punto tiene el cambio.
 - **Sin fecha ni día de obra.**
 
+> Las actas pueden **anular** acuerdos de actas anteriores (el Acta 5 anula el Acta 2). Un acuerdo no es definitivo hasta revisar las actas posteriores.
+
 > Regla de lectura: el resto de puntos repite "sin que afecte al plan de obra", pero eso no garantiza que no haya cambios. Hay que buscar las frases de decisión y el cierre.
 
 ## Índice de actas
@@ -29,7 +31,9 @@ Actas de las reuniones semanales de la nave 2. Cada una tiene unos 10 puntos de 
 | [2](../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md) | 3 | T06 no antes del día 22; propuesta T13 → 4 días (pendiente) | 46 |
 | [3](../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md) | 3 | Alta T17 (OCA, 2 días) tras T09, T10 ← T17; propuesta T13 rechazada | 46 |
 | — | — | *Plan Rev1 consolida las Actas 1–3 (sin diferencias)* | 46 |
-| 4–6 | — | pendientes de ingerir (se aplican sobre Rev1) | — |
+| [4](../../raw/seguimiento/acta-4-reunion-semanal-nave-2.md) | 9 | T08 ← solo T06 | 44 |
+| [5](../../raw/seguimiento/acta-5-reunion-semanal-nave-2.md) | 4 | **Anula** la restricción de grúa (Acta 2); T04 → 5 días | 39 |
+| [6](../../raw/seguimiento/acta-6-reunion-semanal-nave-2.md) | 4 | T14 ← T08, T13 | **44** |
 
 ## See Also
 - [Cambios al plan de obra](cambios-al-plan-de-obra.md)

@@ -24,9 +24,14 @@ modo que cada documento actualiza lo que dijo el anterior.
 | 18 | Acta 2 | `seguimiento` | ✅ ingerido 2026-12-16 |
 | 19 | Acta 3 | `seguimiento` | ✅ ingerido 2026-12-16 |
 | 20 | Plan de obra nave 2 — Rev1 (**sustituye a Rev0**) | `planificacion` | ✅ ingerido 2026-12-16 |
-| 21 | Acta 4 | `seguimiento` | ⏳ pendiente |
-| 22 | Acta 5 | `seguimiento` | ⏳ pendiente |
-| 23 | Acta 6 | `seguimiento` | ⏳ pendiente |
+| 21 | Acta 4 | `seguimiento` | ✅ ingerido 2026-12-16 |
+| 22 | Acta 5 | `seguimiento` | ✅ ingerido 2026-12-16 |
+| 23 | Acta 6 | `seguimiento` | ✅ ingerido 2026-12-16 |
+
+**Estado del plan:** vigente **Rev1 + Actas 4–6**, con **fin de obra el día 44** (Rev0: 43; Rev1: 46).
+Rev1 está desactualizada: el Acta 5 anuló la restricción de grúa que Rev1 incluye, y no existe Rev2.
+Ver [Plan de obra – Nave 2](wiki/planificacion/plan-de-obra-nave-2.md) y
+[Cambios al plan de obra](wiki/seguimiento/cambios-al-plan-de-obra.md).
 
 El estado detallado está en [`wiki/index.md`](wiki/index.md) y el historial de operaciones en
 [`wiki/log.md`](wiki/log.md).
