@@ -1,0 +1,103 @@
+# Sesión 2026-12-16 — Bootstrap del vault, ingesta del Pliego y README
+
+> Log de sesión (trabajo de proceso). Las operaciones del vault se registran aparte en
+> [`wiki/log.md`](../wiki/log.md).
+
+## 1. Petición: "Dime los pasos a seguir para compilar el segundo cerebro"
+
+**Estado inicial**
+- Corpus en `sources/paquete_nave_2/` con 9 PDFs: `01_Pliego_extracto`, `16_Plan_de_obra_nave_2_Rev0`,
+  `17`–`19` Actas 1–3, `20_Plan_de_obra_nave_2_Rev1`, `21`–`23` Actas 4–6.
+- No existían `wiki/` ni `raw/`.
+
+**Respuesta: plan en tres fases**
+- **Fase 0 · Bootstrap** (con `obsidian-vault-builder`):
+  1. cerrar Obsidian
+  2. crear `wiki/.obsidian/`
+  3. definir los topics
+  4. crear `index.md` y `log.md`
+- **Fase 1 · Ingest** (por cada fuente):
+  1. Fetch: extraer el texto a `raw/`
+  2. comprobar que los rótulos de sección describen su contenido
+  3. Compile: crear o fusionar artículos en `wiki/`
+  4. Cascade: actualizar los artículos afectados
+  5. Post-ingest: actualizar `index.md` y `log.md`
+- **Fase 2 · Mantenimiento**: Lint, colores del grafo (`obsidian-graph-colors`) y Query.
+
+**Propuestas**
+- Topics: `contrato`, `planificacion`, `seguimiento`.
+- Orden cronológico de ingesta: 01 → 16 → 17–19 → 20 → 21–23. Así Rev1 corrige a Rev0 y cada acta
+  actualiza lo anterior.
+
+## 2. Petición: "Adelante"
+
+### Bootstrap del vault
+- Obsidian no estaba en ejecución (comprobado con `Get-Process obsidian`, 0 procesos).
+- Valores elegidos sin preguntar, por defecto:
+  - plugins: perfil **full**
+  - grafo: **vacío**, es decir, el template `graph-bayesiano` con `colorGroups = []`, porque sus
+    colores son de otro dominio
+  - layout: **graph-center**, con archivo inicial `index.md`
+- `workspace.json` se generó con `build_workspace.py`, no a mano.
+- Los 5 JSON de `wiki/.obsidian/` se comprobaron como válidos.
+- Carpetas creadas: `raw/{contrato,planificacion,seguimiento}` y `wiki/{contrato,planificacion,seguimiento}`.
+
+### Ingesta 01 — Pliego (extracto)
+- **Herramientas:** `pdfplumber` y `fitz` no estaban instalados. `pdftotext` (mingw) estropeaba los
+  acentos. Se usó **`pypdf`**, que da UTF-8 correcto.
+- **Fuente:** 4 páginas, generadas con ReportLab, con fecha de creación 2026-12-13.
+- **Comprobación de estructura:**
+  - El único contenido real son las **Reglas de planificación (PL-03)**.
+  - Los artículos 1–16 son frases fijas de relleno; se comprobó por script que no hay ninguna frase
+    fuera del patrón "En relación con…".
+  - El Art. 16 repite el título del Art. 1.
+  - Todo esto queda anotado en el campo `note:` del fichero de `raw/`.
+- **Fichero en raw:** `raw/contrato/pliego-condiciones-montaje-estructura-metalica.md`.
+- **Artículos del wiki creados:**
+  - `wiki/contrato/reglas-de-planificacion-pl-03.md`: las 7 reglas, la fórmula de inicio y fin, y
+    los errores típicos de una unidad.
+  - `wiki/contrato/pliego-de-condiciones.md`: qué contiene el documento y la nota sobre los artículos
+    de relleno.
+  - `wiki/planificacion/holgura-y-camino-critico.md`: método de pasada hacia delante y hacia atrás
+    con las convenciones de PL-03. Falta aplicarlo con datos reales, que llegarán con los planes de
+    obra.
+- **Índice y log:** `wiki/index.md` y `wiki/log.md` creados y actualizados.
+
+## 3. Petición (a mitad de turno): "Reescribe el README para el caso concreto de este Segundo Cerebro"
+
+`README.md` se reescribió de guía genérica a la Nave 2 en concreto. Ahora incluye:
+- una tabla del corpus con el estado de ingesta (01 ✅, el resto ⏳)
+- los topics y sus tags
+- un resumen de las reglas PL-03 y el aviso sobre los artículos de relleno del pliego
+- un diagrama de capas con las rutas reales
+- cómo usarlo, con preguntas de ejemplo
+- los requisitos (`pypdf`)
+- la receta genérica de tres skills, como sección final "Motor"
+
+## 4. Petición: "Adelante" — ingesta 16, Plan de obra Rev0
+
+**Fuente**
+- 1 página, 16 tareas (T01–T16) con duración y predecesoras.
+- Sin restricciones "no antes de" ni fechas.
+- Comprobación de estructura: el PDF viene con una celda por línea y se reconstruyó como tabla
+  markdown; queda anotado en `note:`.
+
+**Cálculo**
+- Script `cpm.py` en el scratchpad de la sesión: pasada hacia delante y hacia atrás con PL-03.
+- **Fin de obra: día 43.**
+- Camino crítico: T01-T02-T03-T04-T06-T07-T08-T12-T13-T16.
+- Holguras: T05 = 6, T14 = 2, T09/T10/T11/T15 = 4.
+
+**Ficheros**
+- raw: `raw/planificacion/plan-de-obra-nave-2-rev0.md`.
+- Nuevo artículo: `wiki/planificacion/plan-de-obra-nave-2.md`, con la tabla ES/EF/LS/LF/holgura,
+  la estructura de la red, los puntos sensibles y una tabla de revisiones donde Rev0 es la vigente.
+- Cascada: `holgura-y-camino-critico.md` recoge ya los datos de Rev0.
+- Actualizados también: `index.md`, `wiki/log.md` y el estado en el README.
+
+## Pendiente
+- Ingerir las Actas 1–3 (17–19), después Rev1 (20) y después las Actas 4–6 (21–23).
+- Colorear el grafo cuando haya artículos de los tres topics.
+- El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor; el
+  README ya dice `pypdf`.
+- No se ha hecho ningún commit.
