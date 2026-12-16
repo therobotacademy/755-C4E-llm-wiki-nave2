@@ -38,3 +38,7 @@
 - Deterministas: índice, enlaces internos, raw y See Also correctos (0 incidencias)
 - Superadas: Lecturas de Cambios al plan de obra (crítico desde T06, holgura entreplanta 2, C5) → movidas a "Histórico"; C2 marcado como anulado en C6; fila del Acta 2 en Actas de obra anotada
 - Sugerido (no aplicado): páginas propias para "Restricción de grúa" e "Inspección OCA de soldaduras"
+
+## [2026-12-16] lint | corrección del recuento anterior
+- La entrada de lint anterior decía "4 issues found, 4 auto-fixed". Correcto: 6 afirmaciones superadas, corregidas a mano (4 lecturas en presente + 2 estados de tabla); el lint heurístico solo informa
+- Detalle: ARTIFACTS/reports/2026-12-16-lint-afirmaciones-obsoletas.md
