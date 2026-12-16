@@ -30,3 +30,11 @@
 - Fuentes: 21_Acta_4, 22_Acta_5, 23_Acta_6 → raw/seguimiento/acta-{4,5,6}-reunion-semanal-nave-2.md
 - C5–C8; C6 anula C2. Fin: 46 → 44 → 39 → 44 (vigente)
 - Updated: Plan de obra – Nave 2 (vigente Rev1 + Actas 4–6; Rev1 desactualizada), Holgura y camino crítico, Actas de obra
+
+## [2026-12-16] graph-colors | 3 grupos
+- tag:#contrato #D6AD5C · tag:#planificacion #00FFFF · tag:#seguimiento #5CD65C — audit sin anomalías
+
+## [2026-12-16] lint | 4 issues found, 4 auto-fixed
+- Deterministas: índice, enlaces internos, raw y See Also correctos (0 incidencias)
+- Superadas: Lecturas de Cambios al plan de obra (crítico desde T06, holgura entreplanta 2, C5) → movidas a "Histórico"; C2 marcado como anulado en C6; fila del Acta 2 en Actas de obra anotada
+- Sugerido (no aplicado): páginas propias para "Restricción de grúa" e "Inspección OCA de soldaduras"

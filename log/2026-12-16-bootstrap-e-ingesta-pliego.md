@@ -158,9 +158,22 @@
   - también: index, wiki/log y README (estado del plan)
 - **Corpus completo ingerido (9/9).**
 
+## 8. Petición: "Adelante" — colores del grafo y lint
+
+- **Colores del grafo** (Obsidian cerrado, 0 procesos): `tag:#contrato` #D6AD5C (dorado),
+  `tag:#planificacion` #00FFFF (cian), `tag:#seguimiento` #5CD65C (verde). `audit.py` sin anomalías,
+  2 artículos por grupo.
+- **Lint determinista:** todos los artículos en el índice, 0 enlaces rotos (internos y `raw:`),
+  frontmatter completo, See Also presentes, 0 páginas huérfanas.
+- **Lint heurístico, 4 afirmaciones superadas corregidas:**
+  - en Cambios al plan de obra, las "Lecturas" se separan en "Estado vigente" e "Histórico"
+    (crítico desde T06, holgura 2 de la entreplanta, efecto de C5)
+  - C2 se marca como "anulado en Acta 5 (C6)"
+  - la fila del Acta 2 en Actas de obra queda anotada
+- **Sugerido, sin aplicar:** páginas propias para "Restricción de grúa" e "Inspección OCA de soldaduras".
+
 ## Pendiente
-- Lint del wiki.
-- Colorear el grafo cuando haya artículos de los tres topics.
-- El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor; el
-  README ya dice `pypdf`.
-- Commit `f2a98e3` (Rev1) hecho; commit de las Actas 4–6 hecho al cierre de esta petición.
+- Abrir `wiki/` en Obsidian y empezar a hacer consultas (Query).
+- Decidir si se crean las páginas sugeridas por el lint.
+- El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor.
+- Rama `nave-2-wiki` sin fusionar en master ni publicar en remoto. `sources/` fuera de git.

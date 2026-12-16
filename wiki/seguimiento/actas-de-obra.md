@@ -28,7 +28,7 @@ Actas de las reuniones semanales de la nave 2. Cada una tiene unos 10 puntos de 
 | Acta | Punto con decisión | Decisiones | Fin de obra tras el acta |
 |---|---|---|---|
 | [1](../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md) | 9 | T05 → 14 días | 43 |
-| [2](../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md) | 3 | T06 no antes del día 22; propuesta T13 → 4 días (pendiente) | 46 |
+| [2](../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md) | 3 | T06 no antes del día 22 (*anulado en el Acta 5*); propuesta T13 → 4 días (pendiente; rechazada en el Acta 3) | 46 |
 | [3](../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md) | 3 | Alta T17 (OCA, 2 días) tras T09, T10 ← T17; propuesta T13 rechazada | 46 |
 | — | — | *Plan Rev1 consolida las Actas 1–3 (sin diferencias)* | 46 |
 | [4](../../raw/seguimiento/acta-4-reunion-semanal-nave-2.md) | 9 | T08 ← solo T06 | 44 |

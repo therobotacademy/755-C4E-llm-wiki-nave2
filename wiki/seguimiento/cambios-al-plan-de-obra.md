@@ -17,7 +17,7 @@ Registro de todas las modificaciones del [Plan de obra – Nave 2](../planificac
 | # | Acta (punto) | Tipo | Cambio | Estado | Fin de obra | Efecto |
 |---|---|---|---|---|---|---|
 | C1 | Acta 1 (p. 9) | duración | **T05** Fabricación y suministro del acero: 10 → **14 días** ("por retraso del taller") | aprobado | 43 → 43 | Consume 4 de los 6 días de margen de T05 (queda en 2). No afecta al fin. |
-| C2 | Acta 2 (p. 3) | restricción | **T06** Montaje de pilares: **no antes del día 22** (grúa no disponible hasta entonces) | aprobado | 43 → **46** | T06 pasa de empezar el 19 al 22: +3 días. La cimentación (T01–T04) **sale del camino crítico** (holgura 3). |
+| C2 | Acta 2 (p. 3) | restricción | **T06** Montaje de pilares: **no antes del día 22** (grúa no disponible hasta entonces) | aprobado → **anulado en Acta 5 (C6)** | 43 → **46** | T06 pasa de empezar el 19 al 22: +3 días. La cimentación (T01–T04) **sale del camino crítico** (holgura 3). |
 | C3 | Acta 2 (p. 3) → Acta 3 (p. 3) | duración | **T13** Panel de cubierta: 6 → 4 días con segunda cuadrilla | propuesto en Acta 2 → **rechazado** en Acta 3 | — | No se aplica; T13 sigue con 6 días. |
 | C4 | Acta 3 (p. 3) | nueva tarea | Alta de **T17** "Inspección OCA de soldaduras", 2 días, predecesora T09. **T10** pasa a depender de T17 | aprobado | 46 → 46 | La rama de entreplanta pierde 2 días de margen (de 4 a 2). No afecta al fin. |
 | — | — | revisión | **Plan Rev1** consolida C1, C2 y C4 | — | 46 | Sin diferencias (ver abajo) |
@@ -30,14 +30,18 @@ Registro de todas las modificaciones del [Plan de obra – Nave 2](../planificac
 El [Plan de obra Rev1](../planificacion/plan-de-obra-nave-2.md) dice que "recoge los acuerdos de las actas nº 1 a 3 y sustituye a la Rev. 0". Comprobación tarea a tarea: **coincide exactamente** con Rev0 + C1 + C2 + C4 (17 tareas, mismas duraciones y predecesoras, "T06 no antes del día 22"). Fin calculado con Rev1: **día 46**. Los cambios siguientes (Actas 4–6) se aplican sobre Rev1. **No existe Rev2**, así que Rev1 queda **desactualizada**: conserva la restricción de grúa anulada en C6 y no recoge C5, C7 ni C8.
 
 ## Lecturas
-- **El retraso del acero (C1) no fue el problema**: tenía margen de sobra. El retraso real lo produce la **grúa (C2)**, una restricción externa que no figuraba en Rev0.
-- Desde el Acta 2, el camino crítico **empieza en T06, por la restricción**, no en el replanteo. Adelantar la cimentación o el acero ya no acorta la obra.
-- **Si se hubiera aprobado C3**, la cubierta (T12 → T13) habría acabado 2 días antes. El fin bajaría solo al día 44, no al 43, porque la fachada T14 y la entreplanta T11 terminan el día 43 y la recepción T16 sería el 44. *Cálculo hipotético; la propuesta se rechazó.*
-- **Con C4**, la entreplanta queda con 2 días de holgura, igual que la fachada. Hay dos ramas a 2 días de volverse críticas.
-- **C5 hace crítica la entreplanta.** Al liberar la cubierta, la rama T07-T09-T17-T10-T11 pasa a marcar el ritmo, y la OCA (C4) entra en el camino crítico.
-- **C6 + C7 bajarían la obra al día 39**, 4 días por debajo de Rev0. Pero **C8 la devuelve al 44**: la fachada (8 días) pasa a ir en serie tras el panel de cubierta.
-- **Balance final frente a Rev0: +1 día** (44 frente a 43), con el crítico por cubierta → fachada y sin ningún margen en el arranque.
+
+### Estado vigente (tras el Acta 6)
+- **Balance final frente a Rev0: +1 día** (44 frente a 43). El crítico pasa por cubierta → fachada, sin ningún margen en el arranque.
 - **El acero ya no tiene margen.** Con el curado a 5 días, el acero (14 días, por C1) iguala a la cimentación y queda con holgura 0. C1 no retrasa el fin (con T05 = 10 días, el fin seguiría en 44), pero **cualquier retraso adicional del taller** sí lo retrasaría.
+- **C6 + C7 bajarían la obra al día 39**, 4 días por debajo de Rev0. Pero **C8 la devuelve al 44**: la fachada (8 días) pasa a ir en serie tras el panel de cubierta.
+
+### Histórico (válido solo en su momento)
+- *Tras las Actas 1–3 (Rev1):* el retraso del acero (C1) no fue el problema, porque tenía margen de sobra. El retraso lo produjo la **grúa (C2)**, una restricción externa que no figuraba en Rev0. *Superado:* C6 anula C2.
+- *Tras el Acta 2:* el camino crítico **empezaba en T06, por la restricción**, y adelantar la cimentación o el acero no acortaba la obra. *Superado:* desde C6 y C7 ambas ramas vuelven a ser críticas.
+- **Si se hubiera aprobado C3**, la cubierta (T12 → T13) habría acabado 2 días antes. El fin bajaría solo al día 44, no al 43, porque la fachada T14 y la entreplanta T11 terminan el día 43 y la recepción T16 sería el 44. *Cálculo hipotético; la propuesta se rechazó.*
+- *Tras el Acta 3:* con C4, la entreplanta quedaba con 2 días de holgura, igual que la fachada. *Superado:* hoy la entreplanta tiene 5 y la fachada es crítica.
+- *Tras el Acta 4:* C5 hizo crítica la entreplanta. Al liberar la cubierta, la rama T07-T09-T17-T10-T11 marcaba el ritmo y la OCA (C4) entró en el camino crítico. *Superado:* tras C8 la entreplanta vuelve a tener holgura 5.
 
 ## Contradicciones / ambigüedades
 - Las actas **no llevan fecha ni día de obra**. No se sabe en qué día de obra se acordó cada cambio ni si alguna tarea afectada ya había empezado. Los cálculos suponen que cada cambio se aplica al plan completo.
