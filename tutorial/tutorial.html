@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu primer LLM Wiki</title>
+<meta name="claude:search" content="Tutorial en español para principiantes sobre cómo crear y usar un LLM Wiki con Claude Code y Obsidian, con el ejemplo de la obra de una nave industrial. Incluye los pasos, consultas de ejemplo, mantenimiento, problemas frecuentes y glosario. Guía tipo manual con índice lateral y aspecto de plano técnico.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: índice lateral fijo + columna de lectura; en móvil, una columna */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#1b2a36; --muted:#566977; --line:#cfdae2; --accent:#0b5c8c; --warn:#9a5700; --warn-bg:#fff3dc;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1922; --surface:#14232f; --ink:#dde8ef; --muted:#95aab9; --line:#2c4051; --accent:#62b4e4; --warn:#f0b861; --warn-bg:#332811; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1922; --surface:#14232f; --ink:#dde8ef; --muted:#95aab9; --line:#2c4051; --accent:#62b4e4; --warn:#f0b861; --warn-bg:#332811; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;max-width:1120px;margin:auto;padding:40px 20px 96px}
+nav{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav b{font:600 13px var(--body);color:var(--muted);margin:18px 0 4px}
+nav b:first-child{margin-top:0}
+nav a{color:var(--ink);text-decoration:none;padding:4px 8px;border-left:2px solid var(--line)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{min-width:0;max-width:720px}
+header{border:1px solid var(--line);background:var(--surface);padding:26px 26px 20px;box-shadow:inset 0 0 0 5px var(--surface),inset 0 0 0 6px var(--line)}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:46px;margin:0 0 10px}
+header p{margin:0;color:var(--muted);max-width:60ch}
+section{padding-top:52px;scroll-margin-top:12px}
+h2{font-size:30px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2 small{display:block;font:500 13px var(--body);color:var(--accent);margin-bottom:4px}
+h3{font-size:17px;font-weight:600;margin:28px 0 6px}
+p{margin:0 0 14px} ul,ol{margin:0 0 14px;padding-left:22px} li{margin:5px 0}
+code{font:14px var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:0 4px;overflow-wrap:anywhere}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:14.5px;background:var(--surface);font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+.say{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 12px;margin:0 0 16px}
+.say span{flex:1;font:14px/1.55 var(--mono);min-width:0}
+.say button{font:500 13px var(--body);color:var(--accent);background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;cursor:pointer}
+.say button:hover{border-color:var(--accent)}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:11px 14px;margin:0 0 16px}
+.note b{color:var(--warn)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:20px 0}
+.flow div{background:var(--surface);border:1px solid var(--line);padding:14px;text-align:center;font-size:14px;align-self:stretch}
+.flow strong{display:block;font:600 21px var(--display)}
+.flow i{color:var(--accent);font-style:normal;font-size:22px;text-align:center}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin:8px 0 2px;color:var(--muted)}
+footer{margin-top:56px;font-size:13px;color:var(--muted)}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px 16px 72px}nav{position:static}h1{font-size:36px}header{padding:20px}
+  .flow{grid-template-columns:1fr}.flow i{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Índice">
+  <b>Antes de empezar</b>
+  <a href="#idea">Qué es un LLM Wiki</a>
+  <a href="#cuando">Cuándo merece la pena</a>
+  <a href="#requisitos">Qué necesitas</a>
+  <b>Paso a paso</b>
+  <a href="#p1">1. Mirar</a>
+  <a href="#p2">2. Planear</a>
+  <a href="#p3">3. Montar</a>
+  <a href="#p4">4. Probar</a>
+  <a href="#p5">5. Completar</a>
+  <a href="#p6">6. Usar</a>
+  <b>Más allá de la sesión</b>
+  <a href="#mantener">Mantenerlo</a>
+  <a href="#fiarse">Cuánto fiarte</a>
+  <a href="#seguridad">Copias y privacidad</a>
+  <a href="#problemas">Problemas frecuentes</a>
+  <a href="#otro">Tu siguiente wiki</a>
+  <a href="#glosario">Glosario</a>
+</nav>
+<main>
+<header>
+  <h1>Tu primer LLM Wiki</h1>
+  <p>Cómo pasar de una carpeta de PDFs a una base de conocimiento a la que le puedes hacer preguntas, con Claude Code y Obsidian. El ejemplo es real: la estructura metálica de una nave industrial, con un pliego, dos planes de obra y seis actas.</p>
+</header>
+
+<section id="idea">
+  <h2><small>Antes de empezar</small>Qué es un LLM Wiki</h2>
+  <p>Sin wiki, para saber algo del proyecto abres diez archivos y buscas. Con un LLM Wiki, Claude lee esos archivos y escribe <strong>fichas resumidas y enlazadas entre sí</strong>. Tú lees y preguntas. Cuando llega un documento nuevo, Claude actualiza las fichas.</p>
+  <div class="flow">
+    <div><strong>sources/</strong>Tus documentos originales. No se tocan.</div><i>→</i>
+    <div><strong>raw/</strong>El texto extraído de cada documento.</div><i>→</i>
+    <div><strong>wiki/</strong>Las fichas. Lo que lees en Obsidian.</div>
+  </div>
+  <p>La idea es de Andrej Karpathy: el modelo escribe y mantiene el wiki, la persona lee y pregunta.</p>
+</section>
+
+<section id="cuando">
+  <h2><small>Antes de empezar</small>Cuándo merece la pena</h2>
+  <p>Hazte una pregunta: <strong>para contestar algo, ¿tengo que abrir varios documentos y acordarme de cuál manda?</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Sí compensa</th><th>No compensa</th></tr>
+    <tr><td>Proyectos con actas que corrigen planes</td><td>Uno o dos documentos cortos</td></tr>
+    <tr><td>Información que crece durante meses</td><td>Una consulta que harás una sola vez</td></tr>
+    <tr><td>Necesitas saber por qué se decidió algo</td><td>Datos que cambian cada hora (stock, sensores)</td></tr>
+    <tr><td>Varias fuentes que se contradicen</td><td>Cálculo intensivo sobre miles de filas (mejor una hoja de cálculo o una base de datos)</td></tr>
+  </table></div>
+</section>
+
+<section id="requisitos">
+  <h2><small>Antes de empezar</small>Qué necesitas</h2>
+  <ul>
+    <li><strong>Claude Code</strong>, abierto en la carpeta del proyecto.</li>
+    <li><strong>Obsidian</strong>, gratuito, desde <a href="https://obsidian.md">obsidian.md</a>. Sirve para leer el wiki. Las fichas son archivos Markdown, así que también se abren con cualquier editor.</li>
+    <li><strong>Python</strong> con <code>pdfplumber</code>, para extraer el texto de los PDFs. Si no lo tienes, pídele a Claude que lo compruebe.</li>
+    <li><strong>La plantilla</strong>, que trae un <code>CLAUDE.md</code> con las reglas y tres skills en <code>.claude/skills/</code>.</li>
+    <li><strong>Tus documentos</strong> en una carpeta, por ejemplo <code>sources\mi_proyecto</code>. No hace falta ordenarlos.</li>
+  </ul>
+  <p>Para empezar, basta con decirlo:</p>
+  <div class="say"><span>Soy novato en LLM Wiki, y tengo una carpeta con información de un proyecto que quiero gestionar. Guíame paso a paso</span><button>Copiar</button></div>
+</section>
+
+<section id="p1">
+  <h2><small>Paso 1 de 6</small>Mirar</h2>
+  <p>Dale a Claude la ruta de la carpeta (clic derecho → <em>Copiar como ruta de acceso</em>) y una frase sobre el proyecto. En este paso solo lee.</p>
+  <div class="say"><span>Ruta: sources\paquete_nave_2. De qué va el proyecto: construcción de una nave industrial</span><button>Copiar</button></div>
+  <p>En el ejemplo, leer antes de procesar ya descubrió lo importante: el último plan de obra (Rev. 1) solo recogía las actas 1 a 3, y las actas 4, 5 y 6 lo habían cambiado después. Quien abriera "el último plan" leería un plan desactualizado.</p>
+  <div class="note"><b>Antes de dar la ruta:</b> si hay contratos, datos personales o contraseñas, avísalo. Lo que Claude lee se envía al modelo.</div>
+</section>
+
+<section id="p2">
+  <h2><small>Paso 2 de 6</small>Planear</h2>
+  <p>Claude propone los <strong>temas</strong>, que son las carpetas del wiki. Una buena regla es un tema por cada tipo de pregunta que vas a hacer. Tú apruebas, cambias o añades.</p>
+  <div class="tbl"><table>
+    <tr><th>Tema</th><th>Pregunta que contesta</th><th>Sale de</th></tr>
+    <tr><td><code>plan-de-obra</code></td><td>¿Cómo está la obra hoy?</td><td>Planes y actas</td></tr>
+    <tr><td><code>decisiones</code></td><td>¿Qué se acordó y qué se anuló?</td><td>Actas</td></tr>
+    <tr><td><code>normas</code></td><td>¿Cómo se calculan los plazos?</td><td>Pliego</td></tr>
+  </table></div>
+  <p>Aprovecha para comprobar que no faltan documentos.</p>
+</section>
+
+<section id="p3">
+  <h2><small>Paso 3 de 6</small>Montar</h2>
+  <p>Claude crea la carpeta <code>wiki/</code>, su configuración de Obsidian, un índice (<code>index.md</code>) y un diario (<code>log.md</code>).</p>
+  <div class="note"><b>Cierra Obsidian antes.</b> Si está abierto puede sobrescribir la configuración que escribe Claude. Después ya puedes dejarlo abierto.</div>
+  <h3>Abrirlo por primera vez</h3>
+  <ol>
+    <li>Abre Obsidian y pulsa <em>Abrir carpeta como bóveda</em> (<em>Open folder as vault</em>).</li>
+    <li>Elige la carpeta <code>wiki</code>, no la del proyecto entero.</li>
+    <li>Si pregunta si confías en el autor, acepta.</li>
+  </ol>
+</section>
+
+<section id="p4">
+  <h2><small>Paso 4 de 6</small>Probar</h2>
+  <p>Procesa solo dos o tres documentos. Elige unos que enseñen algo: aquí fueron el plan inicial, un acta que alarga una tarea y otra que añade una restricción.</p>
+  <p>Procesar un documento se llama <strong>ingest</strong> y son dos movimientos: extraer el texto a <code>raw/</code> y compilar las fichas en <code>wiki/</code>.</p>
+  <h3>Qué revisar en las fichas</h3>
+  <ul>
+    <li>¿Se entienden sin abrir el PDF?</li>
+    <li>¿Dice cada dato de qué documento sale?</li>
+    <li>¿Distingue lo aprobado de lo que solo se propuso?</li>
+    <li>¿Echas en falta algún campo, como responsable o coste?</li>
+  </ul>
+  <p>Este es el momento barato de pedir cambios de formato. Lo que apruebes aquí se aplica al resto.</p>
+</section>
+
+<section id="p5">
+  <h2><small>Paso 5 de 6</small>Completar</h2>
+  <div class="say"><span>Está perfecto, sigue adelante</span><button>Copiar</button></div>
+  <p>Claude procesa el resto, en orden cronológico. Lo valioso es ver cómo se corrigen las fichas que ya existían:</p>
+  <div class="tbl"><table>
+    <tr><th>Ficha</th><th>Tras 3 documentos</th><th>Tras los 9</th></tr>
+    <tr><td>Restricción de la grúa</td><td>Aprobada (acta 2)</td><td><strong>Anulada</strong> (acta 5)</td></tr>
+    <tr><td>Segunda cuadrilla en cubierta</td><td>Pendiente (acta 2)</td><td><strong>Rechazada</strong> (acta 3)</td></tr>
+    <tr><td>Curado de zapatas</td><td>7 días</td><td><strong>5 días</strong> (acta 5)</td></tr>
+  </table></div>
+  <p>Al cruzar documentos salieron además dos dudas para la dirección facultativa: se podía pintar antes de inspeccionar las soldaduras, y montar correas de cubierta sin las vigas de pórtico. Quedaron marcadas como observaciones de Claude, separadas de lo que dicen los documentos.</p>
+</section>
+
+<section id="p6">
+  <h2><small>Paso 6 de 6</small>Usar</h2>
+  <p>Pregunta con tus palabras. En el ejemplo:</p>
+  <div class="say"><span>¿En qué día termina la obra y qué tareas no se pueden retrasar ni un día?</span><button>Copiar</button></div>
+  <p>Respuesta: <strong>termina el día 44</strong>, con camino crítico T01, T02, T03, T04, T05, T06, T08, T12, T13, T14 y T16. Ningún PDF lo decía: salió de combinar la ficha del plan con la de las reglas de cálculo.</p>
+  <div class="say"><span>¿Y si el acero se retrasa otros 3 días?</span><button>Copiar</button></div>
+  <p>Respuesta: <strong>terminaría el día 47</strong>, y las zapatas dejarían de ser críticas. Es una simulación, así que el wiki no cambia.</p>
+  <h3>Consultas para probar</h3>
+  <div class="tbl"><table>
+    <tr><th>Para</th><th>Pregunta</th></tr>
+    <tr><td>Saber cómo está la obra</td><td>¿Cuál es el plan vigente hoy? ¿En qué se diferencia de la Rev. 1?</td></tr>
+    <tr><td>Reconstruir qué pasó</td><td>¿Qué pasó con la grúa? ¿Qué propuestas se han rechazado?</td></tr>
+    <tr><td>Simular</td><td>Tengo que acortar la obra 3 días, ¿dónde actúo?</td></tr>
+    <tr><td>Detectar riesgos</td><td>¿Hay alguna secuencia de tareas que parezca ilógica?</td></tr>
+    <tr><td>Producir documentos</td><td>Prepárame el orden del día de la reunión nº 7</td></tr>
+  </table></div>
+</section>
+
+<section id="mantener">
+  <h2><small>Más allá de la sesión</small>Mantenerlo</h2>
+  <p>Estas operaciones forman parte de la plantilla, aunque en nuestra sesión no llegamos a hacerlas.</p>
+  <h3>Cuando llega un documento nuevo</h3>
+  <div class="say"><span>Ha llegado el acta 7, está en sources\paquete_nave_2. Ingéstala y dime qué fichas cambian y si cambia la fecha de fin</span><button>Copiar</button></div>
+  <h3>Cuando una respuesta merece quedarse</h3>
+  <p>Una pregunta no escribe nada en el wiki. Si quieres conservar la respuesta como ficha:</p>
+  <div class="say"><span>Archiva esta respuesta en el wiki</span><button>Copiar</button></div>
+  <h3>Revisión periódica</h3>
+  <p>El <strong>lint</strong> busca enlaces rotos, fichas que faltan en el índice, contradicciones y conceptos sin ficha. Una vez al mes, o después de meter varios documentos.</p>
+  <div class="say"><span>Pasa un lint al wiki</span><button>Copiar</button></div>
+  <h3>Colores en el grafo</h3>
+  <p>Cada ficha lleva la etiqueta de su tema, y Obsidian puede pintar el grafo con ellas. Cierra Obsidian antes de pedirlo.</p>
+  <div class="say"><span>Colorea el grafo por temas</span><button>Copiar</button></div>
+  <h3>Cuando ves un error en una ficha</h3>
+  <p>Díselo a Claude en vez de corregirla a mano. Así revisa también el índice y las otras fichas que repiten ese dato.</p>
+  <div class="say"><span>En la ficha X pone A, pero el documento Y dice B. Compruébalo en raw/ y corrige todas las fichas afectadas</span><button>Copiar</button></div>
+</section>
+
+<section id="fiarse">
+  <h2><small>Más allá de la sesión</small>Cuánto fiarte</h2>
+  <p>Claude se puede equivocar al leer, al resumir y al calcular. Ajusta la comprobación a lo que te juegas.</p>
+  <div class="tbl"><table>
+    <tr><th>Vas a</th><th>Comprueba</th></tr>
+    <tr><td>Orientarte o preparar una reunión</td><td>Nada especial</td></tr>
+    <tr><td>Enviar un dato a alguien</td><td>Ese dato en el documento original</td></tr>
+    <tr><td>Comprometer un plazo o un gasto</td><td>El cálculo en tu herramienta de planificación y los acuerdos en las actas firmadas</td></tr>
+    <tr><td>Decidir algo de seguridad en obra</td><td>Siempre con el técnico responsable. El wiki no sustituye su criterio</td></tr>
+  </table></div>
+  <ul>
+    <li>El wiki solo sabe lo que hay en los documentos. Una decisión tomada por teléfono no existe para él.</li>
+    <li>Los PDFs escaneados y los planos dibujados pueden extraerse mal o quedar vacíos. Pide que te avise de los que no ha podido leer.</li>
+    <li>Pide siempre la fuente: <em>"¿de qué acta sale esto?"</em>.</li>
+  </ul>
+</section>
+
+<section id="seguridad">
+  <h2><small>Más allá de la sesión</small>Copias y privacidad</h2>
+  <ul>
+    <li><strong>Haz copia de la carpeta del proyecto entera</strong>, incluidas <code>sources/</code>, <code>raw/</code> y <code>wiki/</code>. Si usas git, un commit después de cada ingest te permite volver atrás.</li>
+    <li><strong>Antes de subir a un repositorio público</strong>, revisa que no vayan tus originales ni su texto. <code>raw/</code> contiene el contenido de los documentos aunque borres los PDFs.</li>
+    <li><strong>Para compartir con tu equipo</strong>, una carpeta compartida o un repositorio privado funcionan. Conviene que ingiera una sola persona cada vez, para no pisar fichas.</li>
+    <li><strong>No sustituyas un original</strong> por otro con el mismo nombre. Si hay versión nueva, añádela como archivo nuevo e ingéstala.</li>
+  </ul>
+</section>
+
+<section id="problemas">
+  <h2><small>Más allá de la sesión</small>Problemas frecuentes</h2>
+  <details><summary>Obsidian no muestra las fichas</summary><p>Lo más probable es que hayas abierto la carpeta del proyecto. Abre como bóveda la subcarpeta <code>wiki</code>.</p></details>
+  <details><summary>No veo la carpeta .obsidian</summary><p>Es normal. Las carpetas que empiezan por punto están ocultas y no necesitas tocarlas.</p></details>
+  <details><summary>El grafo sale vacío o sin líneas</summary><p>Pulsa Ctrl+G con la bóveda correcta abierta. Si hay puntos sin líneas, pide un lint: puede que falten enlaces entre fichas.</p></details>
+  <details><summary>Cambié la configuración y Obsidian la deshizo</summary><p>Estaba abierto mientras se escribía. Ciérralo del todo y pide el cambio otra vez.</p></details>
+  <details><summary>Una ficha dice algo que ya no es cierto</summary><p>Casi siempre falta ingerir un documento posterior. Pregunta: "¿qué documentos de sources no están en raw?".</p></details>
+  <details><summary>Claude contesta sin citar fichas</summary><p>Pídele: "contesta solo con lo que hay en el wiki, cita las fichas y dime si algo no está".</p></details>
+  <details><summary>He cerrado Claude Code. ¿He perdido el trabajo?</summary><p>No. El wiki son archivos en tu disco. Abre Claude Code en la misma carpeta y sigue preguntando.</p></details>
+</section>
+
+<section id="otro">
+  <h2><small>Más allá de la sesión</small>Tu siguiente wiki</h2>
+  <p>La plantilla no depende del tema. Usa una copia nueva por proyecto, para que no se mezclen las respuestas, y repite los seis pasos.</p>
+  <div class="tbl"><table>
+    <tr><th>Proyecto</th><th>Temas posibles</th></tr>
+    <tr><td>Un curso que impartes</td><td>temario, entregas, incidencias</td></tr>
+    <tr><td>Una comunidad de vecinos</td><td>acuerdos, proveedores, estatutos</td></tr>
+    <tr><td>Una tesis</td><td>artículos, métodos, comentarios de dirección</td></tr>
+    <tr><td>Un producto</td><td>requisitos, decisiones, feedback de clientes</td></tr>
+  </table></div>
+</section>
+
+<section id="glosario">
+  <h2><small>Más allá de la sesión</small>Glosario</h2>
+  <div class="tbl"><table>
+    <tr><th>Término</th><th>Qué significa</th></tr>
+    <tr><td>LLM</td><td>Modelo de lenguaje, como Claude</td></tr>
+    <tr><td>Vault o bóveda</td><td>Una carpeta de notas abierta en Obsidian</td></tr>
+    <tr><td>Markdown</td><td>Texto plano con marcas sencillas de formato. Archivos <code>.md</code></td></tr>
+    <tr><td>Ingest</td><td>Meter un documento en el wiki: extraer y compilar</td></tr>
+    <tr><td>Query</td><td>Preguntarle al wiki. No modifica nada</td></tr>
+    <tr><td>Lint</td><td>Revisión de salud del wiki</td></tr>
+    <tr><td>Frontmatter</td><td>Los datos al principio de cada ficha: tema, etiquetas, fuentes, fecha</td></tr>
+    <tr><td>Skill</td><td>Instrucciones que le enseñan a Claude Code a hacer una tarea concreta</td></tr>
+    <tr><td><code>CLAUDE.md</code></td><td>Las reglas del proyecto, que Claude Code lee al empezar</td></tr>
+  </table></div>
+</section>
+<footer>Elaborado a partir de una sesión de trabajo con Claude Code, diciembre de 2026. Los apartados bajo "Antes de empezar" (salvo la idea general) y "Más allá de la sesión" amplían lo que se hizo en la sesión.</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.say button').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copiado'}
+  catch(e){b.textContent='Selecciona y copia'}
+  setTimeout(()=>b.textContent='Copiar',1800);
+}));
+</script>
+</body>
+</html>
