@@ -17,9 +17,9 @@ Registro de todas las modificaciones del [Plan de obra – Nave 2](../planificac
 | # | Acta (punto) | Tipo | Cambio | Estado | Fin de obra | Efecto |
 |---|---|---|---|---|---|---|
 | C1 | Acta 1 (p. 9) | duración | **T05** Fabricación y suministro del acero: 10 → **14 días** ("por retraso del taller") | aprobado | 43 → 43 | Consume 4 de los 6 días de margen de T05 (queda en 2). No afecta al fin. |
-| C2 | Acta 2 (p. 3) | restricción | **T06** Montaje de pilares: **no antes del día 22** (grúa no disponible hasta entonces) | aprobado → **anulado en Acta 5 (C6)** | 43 → **46** | T06 pasa de empezar el 19 al 22: +3 días. La cimentación (T01–T04) **sale del camino crítico** (holgura 3). |
+| C2 | Acta 2 (p. 3) | restricción | **T06** Montaje de pilares: **no antes del día 22** ([grúa](restriccion-de-grua.md) no disponible hasta entonces) | aprobado → **anulado en Acta 5 (C6)** | 43 → **46** | T06 pasa de empezar el 19 al 22: +3 días. La cimentación (T01–T04) **sale del camino crítico** (holgura 3). |
 | C3 | Acta 2 (p. 3) → Acta 3 (p. 3) | duración | **T13** Panel de cubierta: 6 → 4 días con segunda cuadrilla | propuesto en Acta 2 → **rechazado** en Acta 3 | — | No se aplica; T13 sigue con 6 días. |
-| C4 | Acta 3 (p. 3) | nueva tarea | Alta de **T17** "Inspección OCA de soldaduras", 2 días, predecesora T09. **T10** pasa a depender de T17 | aprobado | 46 → 46 | La rama de entreplanta pierde 2 días de margen (de 4 a 2). No afecta al fin. |
+| C4 | Acta 3 (p. 3) | nueva tarea | Alta de **T17** "[Inspección OCA de soldaduras](../planificacion/inspeccion-oca-de-soldaduras.md)", 2 días, predecesora T09. **T10** pasa a depender de T17 | aprobado | 46 → 46 | La rama de entreplanta pierde 2 días de margen (de 4 a 2). No afecta al fin. |
 | — | — | revisión | **Plan Rev1** consolida C1, C2 y C4 | — | 46 | Sin diferencias (ver abajo) |
 | C5 | Acta 4 (p. 9) | precedencia | **T08** Arriostramientos deja de esperar a T07: pasa a depender **solo de T06** | aprobado | 46 → **44** | La cubierta se adelanta 5 días. El crítico pasa a la **entreplanta** (T07-T09-T17-T10-T11). |
 | C6 | Acta 5 (p. 4) | anulación | **Se anula C2**: la grúa llega a tiempo, T06 **sin restricción** de inicio | aprobado | 44 → 41 | Recupera los 3 días de C2. La cimentación vuelve al crítico. |
@@ -53,3 +53,5 @@ El [Plan de obra Rev1](../planificacion/plan-de-obra-nave-2.md) dice que "recoge
 - [Actas de obra](actas-de-obra.md)
 - [Plan de obra – Nave 2](../planificacion/plan-de-obra-nave-2.md)
 - [Holgura y camino crítico](../planificacion/holgura-y-camino-critico.md)
+- [Restricción de grúa](restriccion-de-grua.md)
+- [Inspección OCA de soldaduras](../planificacion/inspeccion-oca-de-soldaduras.md)

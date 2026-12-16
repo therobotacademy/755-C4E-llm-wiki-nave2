@@ -29,13 +29,14 @@ Actas de las reuniones semanales de la nave 2. Cada una tiene unos 10 puntos de 
 |---|---|---|---|
 | [1](../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md) | 9 | T05 → 14 días | 43 |
 | [2](../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md) | 3 | T06 no antes del día 22 (*anulado en el Acta 5*); propuesta T13 → 4 días (pendiente; rechazada en el Acta 3) | 46 |
-| [3](../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md) | 3 | Alta T17 (OCA, 2 días) tras T09, T10 ← T17; propuesta T13 rechazada | 46 |
+| [3](../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md) | 3 | Alta T17 ([OCA](../planificacion/inspeccion-oca-de-soldaduras.md), 2 días) tras T09, T10 ← T17; propuesta T13 rechazada | 46 |
 | — | — | *Plan Rev1 consolida las Actas 1–3 (sin diferencias)* | 46 |
 | [4](../../raw/seguimiento/acta-4-reunion-semanal-nave-2.md) | 9 | T08 ← solo T06 | 44 |
-| [5](../../raw/seguimiento/acta-5-reunion-semanal-nave-2.md) | 4 | **Anula** la restricción de grúa (Acta 2); T04 → 5 días | 39 |
+| [5](../../raw/seguimiento/acta-5-reunion-semanal-nave-2.md) | 4 | **Anula** la [restricción de grúa](restriccion-de-grua.md) (Acta 2); T04 → 5 días | 39 |
 | [6](../../raw/seguimiento/acta-6-reunion-semanal-nave-2.md) | 4 | T14 ← T08, T13 | **44** |
 
 ## See Also
 - [Cambios al plan de obra](cambios-al-plan-de-obra.md)
+- [Restricción de grúa](restriccion-de-grua.md)
 - [Plan de obra – Nave 2](../planificacion/plan-de-obra-nave-2.md)
 - [Pliego de condiciones](../contrato/pliego-de-condiciones.md)

@@ -42,3 +42,8 @@
 ## [2026-12-16] lint | corrección del recuento anterior
 - La entrada de lint anterior decía "4 issues found, 4 auto-fixed". Correcto: 6 afirmaciones superadas, corregidas a mano (4 lecturas en presente + 2 estados de tabla); el lint heurístico solo informa
 - Detalle: ARTIFACTS/reports/2026-12-16-lint-afirmaciones-obsoletas.md
+
+## [2026-12-16] compile | Restricción de grúa · Inspección OCA de soldaduras
+- Páginas sugeridas por el lint; compiladas desde raw existente (Actas 2, 3, 5 y Rev1), sin nuevo Fetch
+- Created: Restricción de grúa (seguimiento), Inspección OCA de soldaduras (planificacion), con escenarios calculados con PL-03
+- Updated (enlaces y See Also): Plan de obra – Nave 2, Cambios al plan de obra, Actas de obra, Holgura y camino crítico

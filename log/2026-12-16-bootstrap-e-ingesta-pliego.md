@@ -172,8 +172,22 @@
   - la fila del Acta 2 en Actas de obra queda anotada
 - **Sugerido, sin aplicar:** páginas propias para "Restricción de grúa" e "Inspección OCA de soldaduras".
 
+## 9. Peticiones: informe de lint, commit, páginas nuevas, PR y merge
+
+- Informe `ARTIFACTS/reports/2026-12-16-lint-afirmaciones-obsoletas.md`. Corrige el recuento: fueron
+  6 afirmaciones, no 4, y se corrigieron a mano. Commit `e12196d`.
+- Páginas nuevas, compiladas desde los ficheros de `raw/` existentes:
+  - `wiki/seguimiento/restriccion-de-grua.md`: ciclo de vida (aprobada en el Acta 2, en Rev1,
+    anulada en el Acta 5), efecto en cada estado y sensibilidad. Hoy, cada día de grúa después del
+    día 17 retrasa un día el fin; la restricción original costaría 5 días (fin 49).
+  - `wiki/planificacion/inspeccion-oca-de-soldaduras.md`: T17. Criticidad por estado: holgura 2,
+    después crítica en las Actas 4–5 (costó 2 días), vigente holgura 5. Admite hasta 7 días sin
+    retraso.
+- Escenarios calculados con `cpm.py`. Enlaces añadidos en 4 artículos, en index y en wiki/log.
+  0 enlaces rotos; `audit.py` sin anomalías.
+- PR y merge a master pedidos por el usuario.
+
 ## Pendiente
 - Abrir `wiki/` en Obsidian y empezar a hacer consultas (Query).
-- Decidir si se crean las páginas sugeridas por el lint.
 - El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor.
-- Rama `nave-2-wiki` sin fusionar en master ni publicar en remoto. `sources/` fuera de git.
+- `sources/` fuera de git.

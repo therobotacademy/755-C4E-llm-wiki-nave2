@@ -76,7 +76,7 @@ Confirma los valores anteriores: **fin día 46**, camino crítico T06-T07-T08-T1
   la cubierta queda con holgura 3.
 
 ### Rev1 + Actas 4–5 (estado intermedio)
-- **Fin:** día 39. Sin la restricción de grúa: −3 (fin 41). Con el curado a 5 días: −2 más.
+- **Fin:** día 39. Sin la [restricción de grúa](../seguimiento/restriccion-de-grua.md): −3 (fin 41). Con el curado a 5 días: −2 más.
 - **Camino crítico:** T01 → {T02 → T03 → T04 ‖ T05} → T06 → T07 → T09 → T17 → T10 → T11 → T16.
   La cimentación y el acero terminan los dos el día 16.
 
@@ -104,5 +104,7 @@ Fuente: [Plan de obra – Nave 2](plan-de-obra-nave-2.md) · [Cambios C5–C8](.
 
 ## See Also
 - [Plan de obra – Nave 2](plan-de-obra-nave-2.md)
+- [Restricción de grúa](../seguimiento/restriccion-de-grua.md)
+- [Inspección OCA de soldaduras](inspeccion-oca-de-soldaduras.md)
 - [Reglas de planificación (PL-03)](../contrato/reglas-de-planificacion-pl-03.md)
 - [Pliego de condiciones](../contrato/pliego-de-condiciones.md)

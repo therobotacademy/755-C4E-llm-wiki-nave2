@@ -25,7 +25,7 @@ Plan del montaje de la estructura metálica de la nave 2: **17 tareas (T01–T17
 | + Acta 5 | [C6, C7](../seguimiento/cambios-al-plan-de-obra.md) | 39 | **anula** C2 (T06 sin restricción); T04: 7 → 5 días |
 | **+ Acta 6 (vigente)** | [C8](../seguimiento/cambios-al-plan-de-obra.md) | **44** | T14 ← T08, T13 |
 
-> ⚠ **Rev1 ya no es el plan vigente.** Mantiene la restricción de grúa (anulada en el Acta 5) y no
+> ⚠ **Rev1 ya no es el plan vigente.** Mantiene la [restricción de grúa](../seguimiento/restriccion-de-grua.md) (anulada en el Acta 5) y no
 > recoge C5, C7 ni C8. Quien consulte Rev1 verá un fin de obra el día 46 que ya no es válido.
 
 ## Tareas y calendario vigente (Rev1 + Actas 4–6)
@@ -43,7 +43,7 @@ Leyenda: ES/EF = inicio y fin más tempranos; LS/LF = inicio y fin más tardíos
 | T07 | Montaje de vigas de pórtico | 5 | T06 | 23 | 27 | 28 | 32 | 5 |
 | T08 | Arriostramientos | 3 | **T06** | 23 | 25 | 23 | 25 | **0** |
 | T09 | Montaje de vigas de entreplanta | 4 | T07 | 28 | 31 | 33 | 36 | 5 |
-| T17 | **Inspección OCA de soldaduras** | **2** | **T09** | 32 | 33 | 37 | 38 | 5 |
+| T17 | **[Inspección OCA de soldaduras](inspeccion-oca-de-soldaduras.md)** | **2** | **T09** | 32 | 33 | 37 | 38 | 5 |
 | T10 | Chapa colaborante de entreplanta | 3 | **T17** | 34 | 36 | 39 | 41 | 5 |
 | T11 | Hormigonado del forjado de entreplanta | 2 | T10 | 37 | 38 | 42 | 43 | 5 |
 | T12 | Correas de cubierta | 4 | T08 | 26 | 29 | 26 | 29 | **0** |
@@ -96,4 +96,6 @@ Fin Rev0: día 43. El camino crítico y las holguras de cada estado intermedio, 
 - [Cambios al plan de obra](../seguimiento/cambios-al-plan-de-obra.md)
 - [Actas de obra](../seguimiento/actas-de-obra.md)
 - [Holgura y camino crítico](holgura-y-camino-critico.md)
+- [Restricción de grúa](../seguimiento/restriccion-de-grua.md)
+- [Inspección OCA de soldaduras](inspeccion-oca-de-soldaduras.md)
 - [Reglas de planificación (PL-03)](../contrato/reglas-de-planificacion-pl-03.md)
