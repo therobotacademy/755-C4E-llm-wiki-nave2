@@ -2,15 +2,15 @@
 title: Holgura y camino crítico
 topic: planificacion
 tags: [planificacion]
-sources: [Pliego de condiciones – Montaje de estructura metálica (extracto), s.f.; Plan de obra nave 2 Rev0, s.f.]
-raw: [../../raw/contrato/pliego-condiciones-montaje-estructura-metalica.md, ../../raw/planificacion/plan-de-obra-nave-2-rev0.md]
+sources: [Pliego de condiciones – Montaje de estructura metálica (extracto), s.f.; Plan de obra nave 2 Rev0, s.f.; Actas 1–3 nave 2, s.f.]
+raw: [../../raw/contrato/pliego-condiciones-montaje-estructura-metalica.md, ../../raw/planificacion/plan-de-obra-nave-2-rev0.md, ../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md]
 updated: 2026-12-16
 ---
 
 # Holgura y camino crítico
 
 ## Summary
-Según [PL-03](../contrato/reglas-de-planificacion-pl-03.md), la **holgura total** de una tarea es su inicio más tardío menos su inicio más temprano, sin retrasar el fin de obra. El **camino crítico** son las tareas con holgura total 0. Este artículo recoge cómo calcular ambas cosas con las convenciones del pliego y cómo queda la nave 2: en Rev0, **fin día 43**, con camino crítico por cimentación, estructura principal y cubierta.
+Según [PL-03](../contrato/reglas-de-planificacion-pl-03.md), la **holgura total** de una tarea es su inicio más tardío menos su inicio más temprano, sin retrasar el fin de obra. El **camino crítico** son las tareas con holgura total 0. Este artículo recoge cómo calcular ambas cosas con las convenciones del pliego y cómo queda la nave 2. En Rev0 el fin era el día 43 y la cimentación era crítica. Con las Actas 1–3 el **fin es el día 46** y el camino crítico **empieza en T06**, por la restricción de grúa.
 
 ## Método (con las convenciones de PL-03)
 
@@ -32,7 +32,7 @@ Según [PL-03](../contrato/reglas-de-planificacion-pl-03.md), la **holgura total
 
 ## Aplicación al proyecto
 
-### Rev0 (vigente)
+### Rev0 (original)
 Fuente: [Plan de obra – Nave 2](plan-de-obra-nave-2.md).
 
 - **Fin de obra:** día 43.
@@ -47,6 +47,25 @@ Fuente: [Plan de obra – Nave 2](plan-de-obra-nave-2.md).
 | T09, T10, T11 Entreplanta | 4 | rama completa con el mismo margen |
 | T15 Pintura intumescente | 4 | depende de T09, comparte su margen |
 | T05 Acero | 6 | margen frente a la cimentación antes de T06 |
+
+### Rev0 + Actas 1–3 (vigente)
+Fuente: [Cambios al plan de obra](../seguimiento/cambios-al-plan-de-obra.md).
+
+- **Fin de obra:** día 46 (+3 respecto a Rev0).
+- **Camino crítico:** T06 → T07 → T08 → T12 → T13 → T16. La restricción "T06 no antes del día 22"
+  deja la cimentación fuera del camino crítico: **la restricción es ahora el origen del camino crítico**.
+- **Holguras:**
+
+| Tarea | Holgura | Cambio vs Rev0 |
+|---|---|---|
+| T01–T04 Cimentación | 3 | 0 → 3 (deja de ser crítica) |
+| T05 Acero | 5 | 6 → 5 (C1 resta 4; C2 suma 3) |
+| T09, T17, T10, T11 Entreplanta + OCA | 2 | 4 → 2 (por T17) |
+| T14 Fachada | 2 | sin cambio |
+| T15 Pintura | 4 | sin cambio |
+
+> Lección de método: con una restricción "no antes de", el camino crítico puede empezar a mitad
+> de la red. Las tareas anteriores a la restricción ganan holgura aunque su duración no cambie.
 
 ### Rev1
 *Pendiente de ingerir.* Sustituirá a Rev0; aquí se anotarán las diferencias con su fuente.

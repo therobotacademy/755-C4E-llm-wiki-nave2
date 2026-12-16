@@ -11,10 +11,12 @@
 
 | Artículo | Resumen | Actualizado |
 |---|---|---|
-| [Holgura y camino crítico](planificacion/holgura-y-camino-critico.md) | Método con las convenciones de PL-03; Rev0: fin día 43, crítico T01-T04, T06-T08, T12, T13, T16 | 2026-12-16 |
-| [Plan de obra – Nave 2](planificacion/plan-de-obra-nave-2.md) | 16 tareas T01–T16 con ES/EF/LS/LF/holgura; vigente Rev0, fin día 43 | 2026-12-16 |
+| [Holgura y camino crítico](planificacion/holgura-y-camino-critico.md) | Método PL-03; Rev0 fin 43 → vigente fin 46, crítico desde T06 (grúa) | 2026-12-16 |
+| [Plan de obra – Nave 2](planificacion/plan-de-obra-nave-2.md) | 17 tareas; vigente Rev0 + Actas 1–3, fin día 46; referencia Rev0, fin 43 | 2026-12-16 |
 
 ## seguimiento
 
 | Artículo | Resumen | Actualizado |
 |---|---|---|
+| [Actas de obra](seguimiento/actas-de-obra.md) | Formato de las actas (relleno + decisión en "La planificación") e índice Actas 1–3 | 2026-12-16 |
+| [Cambios al plan de obra](seguimiento/cambios-al-plan-de-obra.md) | Registro C1–C4: T05→14, T06 ≥ día 22 (+3), T13 rechazada, alta T17 | 2026-12-16 |

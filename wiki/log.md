@@ -14,3 +14,9 @@
 - Fuente: sources/paquete_nave_2/16_Plan_de_obra_nave_2_Rev0.pdf → raw/planificacion/plan-de-obra-nave-2-rev0.md
 - Calendario calculado con PL-03: fin de obra día 43
 - Updated: Holgura y camino crítico
+
+## [2026-12-16] ingest | Cambios al plan de obra
+- Fuentes: 17_Acta_1, 18_Acta_2, 19_Acta_3 → raw/seguimiento/acta-{1,2,3}-reunion-semanal-nave-2.md
+- Creado: Actas de obra
+- Updated: Plan de obra – Nave 2 (vigente Rev0 + Actas 1–3, fin día 46)
+- Updated: Holgura y camino crítico

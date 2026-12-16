@@ -95,9 +95,35 @@
 - Cascada: `holgura-y-camino-critico.md` recoge ya los datos de Rev0.
 - Actualizados también: `index.md`, `wiki/log.md` y el estado en el README.
 
+## 5. Petición: "Haz commit y continúa"
+
+**Commit**
+- Rama nueva `nave-2-wiki` (no se commitea en master) y commit `942a652` con el vault, raw/, wiki/,
+  README y log.
+- `sources/` se deja sin trackear: son los PDFs originales.
+
+**Ingesta 17–19, Actas 1–3**
+- Comprobación de estructura: unos 10 puntos de relleno por acta. Las decisiones están solo en el
+  punto "La planificación" (p. 9 en el Acta 1, p. 3 en las Actas 2 y 3) y el acta cierra con "Plan de
+  obra: se modifica según el punto N". Las frases de decisión se localizaron por script.
+- Cambios, recalculando con `cpm.py` después de cada acta:
+  - C1: T05 = 14 días. Fin 43, sin cambio.
+  - C2: T06 ≥ día 22 por la grúa. **Fin 46**; la cimentación deja de ser crítica.
+  - C3: propuesta T13 = 4 días. Pendiente en el Acta 2, rechazada en el Acta 3.
+  - C4: alta de T17 (OCA, 2 días) tras T09, y T10 ← T17. Fin 46, sin cambio; la entreplanta queda con
+    holgura 2.
+- Ficheros:
+  - raw: `raw/seguimiento/acta-{1,2,3}-reunion-semanal-nave-2.md`
+  - nuevos: `wiki/seguimiento/actas-de-obra.md` y `wiki/seguimiento/cambios-al-plan-de-obra.md`
+  - cascada: `plan-de-obra-nave-2.md` (plan vigente y Rev0 como referencia) y
+    `holgura-y-camino-critico.md`
+  - también: `index.md`, `wiki/log.md` y README
+- Ambigüedades anotadas: las actas no tienen fecha ni día de obra; "T10 pasa a depender de T17" se
+  interpreta como sustitución.
+
 ## Pendiente
-- Ingerir las Actas 1–3 (17–19), después Rev1 (20) y después las Actas 4–6 (21–23).
+- Ingerir Rev1 (20), comprobar si coincide con Rev0 + Actas 1–3, y después las Actas 4–6 (21–23).
 - Colorear el grafo cuando haya artículos de los tres topics.
 - El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor; el
   README ya dice `pypdf`.
-- No se ha hecho ningún commit.
+- Commit pendiente de la ingesta de las Actas 1–3.

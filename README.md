@@ -20,9 +20,9 @@ modo que cada documento actualiza lo que dijo el anterior.
 |---|---|---|---|
 | 01 | Pliego (extracto) | `contrato` | ✅ ingerido 2026-12-16 |
 | 16 | Plan de obra nave 2 — Rev0 | `planificacion` | ✅ ingerido 2026-12-16 |
-| 17 | Acta 1 | `seguimiento` | ⏳ pendiente |
-| 18 | Acta 2 | `seguimiento` | ⏳ pendiente |
-| 19 | Acta 3 | `seguimiento` | ⏳ pendiente |
+| 17 | Acta 1 | `seguimiento` | ✅ ingerido 2026-12-16 |
+| 18 | Acta 2 | `seguimiento` | ✅ ingerido 2026-12-16 |
+| 19 | Acta 3 | `seguimiento` | ✅ ingerido 2026-12-16 |
 | 20 | Plan de obra nave 2 — Rev1 (**sustituye a Rev0**) | `planificacion` | ⏳ pendiente |
 | 21 | Acta 4 | `seguimiento` | ⏳ pendiente |
 | 22 | Acta 5 | `seguimiento` | ⏳ pendiente |
