@@ -20,3 +20,8 @@
 - Creado: Actas de obra
 - Updated: Plan de obra – Nave 2 (vigente Rev0 + Actas 1–3, fin día 46)
 - Updated: Holgura y camino crítico
+
+## [2026-12-16] ingest | Plan de obra – Nave 2 (Rev1)
+- Fuente: sources/paquete_nave_2/20_Plan_de_obra_nave_2_Rev1.pdf → raw/planificacion/plan-de-obra-nave-2-rev1.md
+- Verificado: coincide con Rev0 + Actas 1–3 (17/17 tareas); fin día 46
+- Updated: Cambios al plan de obra, Holgura y camino crítico, Actas de obra

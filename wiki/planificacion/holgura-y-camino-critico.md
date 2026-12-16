@@ -3,7 +3,7 @@ title: Holgura y camino crítico
 topic: planificacion
 tags: [planificacion]
 sources: [Pliego de condiciones – Montaje de estructura metálica (extracto), s.f.; Plan de obra nave 2 Rev0, s.f.; Actas 1–3 nave 2, s.f.]
-raw: [../../raw/contrato/pliego-condiciones-montaje-estructura-metalica.md, ../../raw/planificacion/plan-de-obra-nave-2-rev0.md, ../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md]
+raw: [../../raw/contrato/pliego-condiciones-montaje-estructura-metalica.md, ../../raw/planificacion/plan-de-obra-nave-2-rev0.md, ../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md, ../../raw/planificacion/plan-de-obra-nave-2-rev1.md]
 updated: 2026-12-16
 ---
 
@@ -48,7 +48,7 @@ Fuente: [Plan de obra – Nave 2](plan-de-obra-nave-2.md).
 | T15 Pintura intumescente | 4 | depende de T09, comparte su margen |
 | T05 Acero | 6 | margen frente a la cimentación antes de T06 |
 
-### Rev0 + Actas 1–3 (vigente)
+### Rev0 + Actas 1–3 = Rev1 (vigente)
 Fuente: [Cambios al plan de obra](../seguimiento/cambios-al-plan-de-obra.md).
 
 - **Fin de obra:** día 46 (+3 respecto a Rev0).
@@ -68,7 +68,7 @@ Fuente: [Cambios al plan de obra](../seguimiento/cambios-al-plan-de-obra.md).
 > de la red. Las tareas anteriores a la restricción ganan holgura aunque su duración no cambie.
 
 ### Rev1
-*Pendiente de ingerir.* Sustituirá a Rev0; aquí se anotarán las diferencias con su fuente.
+Confirma los valores anteriores: **fin día 46**, camino crítico T06-T07-T08-T12-T13-T16, sin diferencias con Rev0 + Actas 1–3.
 
 ## See Also
 - [Plan de obra – Nave 2](plan-de-obra-nave-2.md)

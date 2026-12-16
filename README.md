@@ -23,7 +23,7 @@ modo que cada documento actualiza lo que dijo el anterior.
 | 17 | Acta 1 | `seguimiento` | ✅ ingerido 2026-12-16 |
 | 18 | Acta 2 | `seguimiento` | ✅ ingerido 2026-12-16 |
 | 19 | Acta 3 | `seguimiento` | ✅ ingerido 2026-12-16 |
-| 20 | Plan de obra nave 2 — Rev1 (**sustituye a Rev0**) | `planificacion` | ⏳ pendiente |
+| 20 | Plan de obra nave 2 — Rev1 (**sustituye a Rev0**) | `planificacion` | ✅ ingerido 2026-12-16 |
 | 21 | Acta 4 | `seguimiento` | ⏳ pendiente |
 | 22 | Acta 5 | `seguimiento` | ⏳ pendiente |
 | 23 | Acta 6 | `seguimiento` | ⏳ pendiente |

@@ -121,9 +121,23 @@
 - Ambigüedades anotadas: las actas no tienen fecha ni día de obra; "T10 pasa a depender de T17" se
   interpreta como sustitución.
 
+## 6. Petición: "Adelante" — commit e ingesta 20, Plan Rev1
+
+- Commit `ca13140` en `nave-2-wiki` con la ingesta de las Actas 1–3.
+- Rev1 tiene 17 tareas, la restricción "T06 no antes del día 22" y la nota "recoge los acuerdos de
+  las actas nº 1 a 3 y sustituye a la Rev. 0".
+- Comparación por script con el plan calculado (Rev0 + Actas 1–3): **0 diferencias**. Fin 46, mismo
+  camino crítico.
+- Rev1 confirma que "T10 pasa a depender de T17" era una sustitución (T10 ← T17).
+- Ficheros:
+  - raw: `raw/planificacion/plan-de-obra-nave-2-rev1.md`
+  - cascada: plan-de-obra (Rev1 vigente), cambios-al-plan-de-obra (sección "Consolidación en Rev1"),
+    holgura-y-camino-critico, actas-de-obra
+  - también: index, wiki/log y README
+
 ## Pendiente
-- Ingerir Rev1 (20), comprobar si coincide con Rev0 + Actas 1–3, y después las Actas 4–6 (21–23).
+- Ingerir las Actas 4–6 (21–23) sobre Rev1.
 - Colorear el grafo cuando haya artículos de los tres topics.
 - El SKILL.md de `karpathy-llm-wiki` sigue poniendo `pdfplumber` como ejemplo de extractor; el
   README ya dice `pypdf`.
-- Commit pendiente de la ingesta de las Actas 1–3.
+- Commit pendiente de la ingesta de Rev1.

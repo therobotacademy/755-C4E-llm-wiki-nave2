@@ -2,15 +2,15 @@
 title: Plan de obra – Nave 2
 topic: planificacion
 tags: [planificacion]
-sources: [Plan de obra nave 2 Rev0, s.f.; Acta 1 nave 2, s.f.; Acta 2 nave 2, s.f.; Acta 3 nave 2, s.f.]
-raw: [../../raw/planificacion/plan-de-obra-nave-2-rev0.md, ../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md]
+sources: [Plan de obra nave 2 Rev0, s.f.; Plan de obra nave 2 Rev1, s.f.; Acta 1 nave 2, s.f.; Acta 2 nave 2, s.f.; Acta 3 nave 2, s.f.]
+raw: [../../raw/planificacion/plan-de-obra-nave-2-rev0.md, ../../raw/planificacion/plan-de-obra-nave-2-rev1.md, ../../raw/seguimiento/acta-1-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-2-reunion-semanal-nave-2.md, ../../raw/seguimiento/acta-3-reunion-semanal-nave-2.md]
 updated: 2026-12-16
 ---
 
 # Plan de obra – Nave 2
 
 ## Summary
-Plan del montaje de la estructura metálica de la nave 2: **17 tareas (T01–T17)**, desde el replanteo hasta la recepción. Plan vigente: **Rev0 con los cambios de las Actas 1–3**. Calculado con [PL-03](../contrato/reglas-de-planificacion-pl-03.md), el **fin de obra es el día 46** (Rev0: 43). El camino crítico empieza en **T06**, por la restricción de grúa, y sigue por estructura principal → cubierta (ver [Holgura y camino crítico](holgura-y-camino-critico.md)).
+Plan del montaje de la estructura metálica de la nave 2: **17 tareas (T01–T17)**, desde el replanteo hasta la recepción. Plan vigente: **Rev1**, que recoge las Actas 1–3 y sustituye a Rev0. Se comprobó tarea a tarea que coincide exactamente con Rev0 + Actas 1–3. Calculado con [PL-03](../contrato/reglas-de-planificacion-pl-03.md), el **fin de obra es el día 46** (Rev0: 43). El camino crítico empieza en **T06**, por la restricción de grúa, y sigue por estructura principal → cubierta (ver [Holgura y camino crítico](holgura-y-camino-critico.md)).
 
 ## Revisiones
 
@@ -19,12 +19,12 @@ Plan del montaje de la estructura metálica de la nave 2: **17 tareas (T01–T17
 | Rev0 | [raw](../../raw/planificacion/plan-de-obra-nave-2-rev0.md) | 43 | versión inicial, 16 tareas |
 | Rev0 + Acta 1 | [Cambios C1](../seguimiento/cambios-al-plan-de-obra.md) | 43 | T05: 10 → 14 días |
 | Rev0 + Actas 1–2 | [Cambios C2, C3](../seguimiento/cambios-al-plan-de-obra.md) | 46 | T06 no antes del día 22 (propuesta T13 pendiente) |
-| **Rev0 + Actas 1–3 (vigente)** | [Cambios C3, C4](../seguimiento/cambios-al-plan-de-obra.md) | **46** | alta de T17, T10 ← T17; propuesta T13 rechazada |
-| Rev1 | — | — | pendiente de ingerir; se comprobará si coincide con el estado de Rev0 + actas |
+| Rev0 + Actas 1–3 | [Cambios C3, C4](../seguimiento/cambios-al-plan-de-obra.md) | 46 | alta de T17, T10 ← T17; propuesta T13 rechazada |
+| **Rev1 (vigente)** | [raw](../../raw/planificacion/plan-de-obra-nave-2-rev1.md) | **46** | consolida C1, C2 y C4. **Sin diferencias** con Rev0 + Actas 1–3 (17/17 tareas, restricción idéntica) |
 
-## Tareas y calendario vigente (Rev0 + Actas 1–3)
+## Tareas y calendario vigente (Rev1)
 
-Leyenda: ES/EF = inicio y fin más tempranos; LS/LF = inicio y fin más tardíos; días laborables según PL-03. Las celdas en **negrita** en Dur/Pred marcan cambios respecto a Rev0.
+Leyenda: ES/EF = inicio y fin más tempranos; LS/LF = inicio y fin más tardíos; días laborables según PL-03. Las celdas en **negrita** en Dur/Pred/Restricción marcan cambios respecto a Rev0.
 
 | Tarea | Descripción | Dur | Pred | Restricción | ES | EF | LS | LF | Holgura |
 |---|---|---|---|---|---|---|---|---|---|
